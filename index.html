@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URUS / Good to Great 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* URUS Styleguide, September 2026 */
+      --green:       #006d38;  /* URUS Green, dominant */
+      --green-dark:  #104734;  /* accent green */
+      --green-light: #00984c;  /* accent green */
+      --black:       #000000;
+      --white:       #FFFFFF;
+      --orange:      #dd7e26;  /* action #1 */
+      --orange-lt:   #f9a21a;  /* action #2 */
+      --gray-dark:   #313e48;
+      --gray-mid:    #7a848b;
+      --gray-light:  #c1c4c8;
+
+      /* Backgrounds: white plus approved 10% tints */
+      --bg:      #FFFFFF;
+      --bg-2:    #e6e7e8;  /* black 10% */
+      --bg-3:    #dbe4dc;  /* URUS green 10% */
+      --bg-dark: #006d38;
+
+      --text:     #000000;
+      --text-mid: #313e48;
+      --text-dim: #7a848b;
+      --text-inv: #FFFFFF;
+      --text-inv-mid: rgba(255,255,255,0.75);
+
+      --rule:     rgba(49,62,72,0.16);
+      --rule-inv: rgba(255,255,255,0.2);
+
+      --ff: 'Montserrat', sans-serif;
+      --max: 1200px;
+      --corner: 28px;  /* the one round corner from the URUS grid */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--ff); font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-weight: 700; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      height: 60px; padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--black);
+      border-bottom: 3px solid var(--green);
+      overflow-x: auto;
+    }
+    .nav-left, .nav-links { display: flex; align-items: center; flex-shrink: 0; }
+    .nav-project {
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--white); white-space: nowrap; padding-right: 20px;
+    }
+    .nav-left a, .nav-links a {
+      font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--white); padding: 0 14px; height: 57px; display: flex; align-items: center;
+      white-space: nowrap; text-decoration: none; transition: color .2s;
+    }
+    .nav-left a:hover, .nav-links a:hover { color: var(--orange-lt); }
+    .nav-ext::after { content: ' \2197'; }
+    .nav-left .nav-ext { border-left: 1px solid var(--rule-inv); }
+
+    /* HERO: URUS grid. Green type block + duotone photo mosaic + white logo tile with one round corner */
+    .hero { min-height: calc(100vh - 60px); display: grid; grid-template-columns: 1fr 1.1fr; }
+    .hero-green { background: var(--green); display: flex; flex-direction: column; justify-content: space-between; gap: 56px; padding: 56px 64px 56px; }
+    .hero-logo-tile { width: 150px; height: 150px; background: var(--white); border-top-right-radius: var(--corner); display: flex; align-items: center; justify-content: center; padding: 26px; }
+    .hero-logo-tile img { width: 100%; height: auto; }
+    .hero-inner { max-width: 760px; }
+    .hero-h1 { color: var(--white); font-size: clamp(44px, 6.5vw, 84px); font-weight: 800; line-height: 1.0; margin-bottom: 22px; }
+    .hero-h1 span { display: block; }
+    .hero-review { color: var(--white); font-size: 17px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--rule-inv); }
+    .hero-event { color: var(--white); font-size: 17px; font-weight: 700; letter-spacing: .02em; line-height: 1.5; margin-bottom: 10px; }
+    .hero-place { color: var(--text-inv-mid); font-size: 15px; line-height: 1.6; }
+    .hero-mosaic { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.25fr 1fr; gap: 6px; background: var(--white); padding: 6px 0 0 6px; }
+    .hero-mosaic .ph { background-size: cover; background-position: center; }
+    .hero-mosaic .ph-a { grid-column: 1 / 3; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-green { padding: 40px 28px 48px; gap: 40px; }
+      .hero-logo-tile { width: 112px; height: 112px; padding: 18px; }
+      .hero-mosaic { height: 420px; padding: 6px 0 0 0; }
+    }
+
+    /* SECTIONS */
+    .arc-s { padding: 72px 0; scroll-margin-top: 60px; }
+    .arc-w { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+    @media (max-width: 700px) { .arc-w { padding: 0 24px; } .arc-s { padding: 56px 0; } }
+    .sec-bar { width: 48px; height: 4px; background: var(--green); margin-bottom: 16px; }
+    .arc-lbl { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+    .arc-h1 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 700; line-height: 1.15; color: var(--text); margin-bottom: 16px; }
+    .arc-body { font-size: 16px; color: var(--text-mid); line-height: 1.7; max-width: 680px; }
+
+    /* arrow lists */
+    .arw { list-style: none; }
+    .arw li { position: relative; padding: 5px 0 5px 22px; font-size: 15px; color: var(--text-mid); line-height: 1.6; }
+    .arw li::before { content: '\2192'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+
+    /* setting the stage */
+    .stage { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 40px; margin-top: 20px; align-items: start; }
+    .stage-div { width: 1px; align-self: stretch; background: var(--rule); }
+    .card-head { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .card-head.dim { color: var(--text-dim); }
+    @media (max-width: 700px) { .stage { grid-template-columns: 1fr; gap: 24px; } .stage-div { display: none; } }
+
+    /* key dates */
+    .dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+    .date-card { background: var(--bg-2); padding: 24px; border-top-right-radius: var(--corner); }
+    .date-k { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+    .date-v { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .date-d { font-size: 14px; color: var(--text-mid); margin-top: 6px; }
+    @media (max-width: 700px) { .dates { grid-template-columns: 1fr; } }
+
+    /* recap */
+    .recap { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; grid-auto-flow: column; gap: 20px 40px; margin-top: 24px; }
+    .recap li { text-wrap: wrap; }
+    @media (max-width: 800px) { .recap { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } }
+
+    /* concepts */
+    .concept-num { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+    .hero-img { margin-top: 32px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--white); }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+    @media (max-width: 700px) { .g2, .g3 { grid-template-columns: 1fr; } }
+    .frame { background: var(--white); padding: 12px; }
+    .img-lbl { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+
+    /* concept one */
+    .reveal { margin-top: 0; background: #000; }
+    .reveal img { width: 100%; height: auto; }
+    .sub-h { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule); color: var(--black); font-size: 16.5px; margin-bottom: 14px; }
+    .sub-h.first { margin-top: 28px; }
+    .mark-pair { margin-top: 0; }
+    .mark-card { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; padding: 12% 10%; }
+    .mark-card img { width: 100%; height: auto; }
+    .mark-light { background: var(--white); border: 1px solid var(--rule); }
+    .mark-dark { background: var(--green); }
+    .inspo { max-width: 900px; }
+    .mark-hero { margin-top: 28px; }
+    .concept-tag { font-size: 20px; font-weight: 500; color: var(--text-mid); line-height: 1.45; max-width: 760px; margin-top: -4px; }
+    .idea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 40px; }
+    .idea h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .idea p { font-size: 15px; color: var(--text-mid); line-height: 1.7; text-wrap: wrap; }
+    .room { margin-bottom: 20px; max-width: 820px; }
+    .ctx-fig { margin: 0; }
+    .ctx-fig .stage-ctx { margin-bottom: 0; }
+    .stage-ctx-wrap { margin-bottom: 36px; }
+    .ctx-pair { margin-top: 0; align-items: start; }
+    .ctx-pair .frame { padding: 0; }
+    .ctx-pair .frame img, .ctx-match { width: 100%; aspect-ratio: 2400 / 2329; object-fit: cover; }
+    .mark-photo { padding: 0; overflow: hidden; }
+    .concept-hero { margin-top: 28px; }
+    .sub-h + .concept-hero { margin-top: 0; }
+    .concept-hero img { width: 100%; height: auto; }
+    .mark-black { background: var(--black); }
+    .reveal-crop img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 42%; }
+    .review-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .mark-match img { width: 52%; }
+    .mark-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .ctx-solo { max-width: 560px; }
+    .ctx-video { max-width: 900px; margin-top: 36px; }
+    .ctx-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+    .concept-copy.full-copy { max-width: none; text-wrap: wrap; }
+    .todo-note { color: var(--orange, #dd7e26); font-style: italic; }
+    .ctx-solo .frame { padding: 0; }
+    .cap-lbl.cap-inline { display: inline; margin: 0; }
+    .stage-ctx-wrap figcaption { max-width: none; text-wrap: wrap; }
+    .ctx-fig.stage-ctx-wrap figcaption, .ctx-fig.ctx-video figcaption { max-width: 900px; }
+    .ctx-fig figcaption { font-size: 14px; color: var(--text-mid); line-height: 1.6; margin-top: 12px; max-width: 640px; }
+    .cap-lbl { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--black); margin-bottom: 4px; }
+    .room b { color: var(--text); }
+    .idea-lead { margin-top: 40px; padding: 32px 0; border-top: 2px solid var(--green); border-bottom: 1px solid var(--rule); }
+    .idea-lead-lbl { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+    .idea-lead p { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; line-height: 1.35; color: var(--text); max-width: 960px; }
+    .idea-lead + .idea-grid { margin-top: 32px; }
+    .idea-grid.three { grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
+    @media (max-width: 900px) { .idea-grid.three { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 700px) { .idea-grid, .idea-grid.three { grid-template-columns: 1fr; } }
+    .stage-ctx { max-width: 900px; margin-bottom: 20px; background: #000; }
+    .stage-ctx img { width: 100%; height: auto; }
+    .stage-ctx .slot { background: var(--white); }
+    .concept-copy { margin-top: 20px; }
+    .sub-h + .concept-copy { margin-top: 0; margin-bottom: 14px; }
+    .sub-name { color: var(--black); font-size: 16.5px; margin-bottom: 12px; }
+    .placeholder { font-style: italic; color: var(--text-dim); }
+    .reveal-slot .slot { aspect-ratio: 16 / 10; }
+
+    /* image slots: show where art goes until files are dropped in */
+    .slot {
+      aspect-ratio: 16 / 9; width: 100%;
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px;
+      border: 1px dashed var(--gray-mid); background: rgba(255,255,255,.6);
+      font-size: 12px; color: var(--text-dim); letter-spacing: .04em;
+    }
+    .slot.sq { aspect-ratio: 4 / 3; }
+
+    /* initial thoughts */
+    .feedback { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+    @media (max-width: 700px) { .feedback { grid-template-columns: 1fr; } }
+    .fb-card { background: var(--white); padding: 28px; border-top-right-radius: var(--corner); }
+    .fb-t { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+
+    /* next steps with owner */
+    .steps { margin-top: 12px; }
+    .step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+    .step:last-child { border-bottom: none; }
+    .step-head { padding: 0 0 10px; border-bottom: 2px solid var(--green); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); }
+    .step-num { font-size: 32px; font-weight: 300; color: var(--green); line-height: 1; }
+    .step-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .step-body p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+    .step-date { font-size: 15px; font-weight: 700; color: var(--text); padding-top: 2px; }
+    .step-owner { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); padding-top: 4px; }
+    @media (max-width: 700px) {
+      .step { grid-template-columns: 44px 1fr; row-gap: 6px; }
+      .step-head { display: none; }
+      .step-date, .step-owner { grid-column: 2; padding-top: 0; }
+    }
+
+    /* downloads */
+    .dl-stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+    @media (max-width: 800px) { .dl-stack { grid-template-columns: 1fr; } }
+    .dl-card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+      background: var(--white); padding: 28px; border-top-right-radius: var(--corner);
+    }
+    .dl-card > :last-child { margin-top: auto; }
+    .dl-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .dl-desc { font-size: 14px; color: var(--text-mid); }
+    .download-btn {
+      display: inline-block; background: var(--orange); color: var(--black); text-decoration: none;
+      font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 8px 18px; transition: background .2s;
+    }
+    .download-btn:hover { background: var(--orange-lt); }
+    .dl-soon { background: transparent; border: 1px dashed var(--gray-mid); opacity: .6; }
+    .dl-tag {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      background: var(--gray-light); color: var(--gray-dark); padding: 8px 18px;
+    }
+    .dl-note { font-style: italic; font-size: 13px; color: var(--text-mid); margin-top: 20px; }
+
+    /* footer */
+    footer { background: var(--black); padding: 48px 40px; }
+    .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-left { display: flex; align-items: center; gap: 18px; }
+    .footer-left img { width: 40px; }
+    .chip { color: var(--white); border: 1px solid var(--gray-mid); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; }
+    .footer-credit { color: var(--text-inv-mid); font-size: 12px; }
+
+    /* archive drawers (same behavior as Screeching Halt) */
+    .archive-section { border-top: 3px solid var(--green); }
+    .archive-btn {
+      width: 100%; background: var(--bg-2); border: none; border-bottom: 1px solid var(--rule);
+      padding: 20px 40px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--ff); font-weight: 700; font-size: 16px; color: var(--text);
+    }
+    .archive-panel { max-height: 0; overflow: hidden; transition: max-height .6s ease; }
+    .archive-panel.open { max-height: 99999px; }
+    .archive-panel .arc-s + .arc-s { border-top: 1px solid var(--rule); }
+    .archive-chevron { transition: transform .35s ease; color: var(--green); }
+    .archive-btn.open .archive-chevron { transform: rotate(180deg); }
+
+    /* lightbox */
+    img.zoomable { cursor: zoom-in; transition: opacity .2s; }
+    img.zoomable:hover { opacity: .85; }
+    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 40px; z-index: 9999; cursor: zoom-out; }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-overlay img { max-width: 92%; max-height: 92%; }
+
+    p, li, .dl-desc { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <span class="nav-project">URUS / Good to Great 2027</span>
+    <a class="nav-ext" href="https://urusglobal.sharepoint.com/sites/URUSGoodtoGreatDays/Shared%20Documents/January%202027%20-%20Napa/Content/Creative%20Design%20-%20Big%20Sis" target="_blank" rel="noopener noreferrer">SharePoint</a>
+  </div>
+  <div class="nav-links">
+    <a href="#stage">Today</a>
+    <a href="#recap">Recap</a>
+    <a href="#concept-1">Concept One</a>
+    <a href="#concept-2">Concept Two</a>
+    <a href="#next">Next steps</a>
+    <a href="#downloads">Downloads</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-green">
+    <div class="hero-logo-tile"><img src="img/urus-logo-rgb.png" alt="URUS" /></div>
+    <div class="hero-inner">
+      <h1 class="hero-h1"><span>Lead the</span>Impact</h1>
+      <div class="hero-review">Concept Review / December 21, 2026</div>
+      <div class="hero-event">Good to Great Leadership Conference 2027</div>
+      <div class="hero-place">Napa, California<br>January 25&ndash;29, 2027</div>
+    </div>
+  </div>
+  <div class="hero-mosaic" aria-hidden="true">
+    <div class="ph ph-a" style="background-image: url('img/col-cattle-ridge.jpg'); background-position: center 65%;"></div>
+    <div class="ph" style="background-image: url('img/col-dairy-barn.jpg'); background-position: 42% center;"></div>
+    <div class="ph" style="background-image: url('img/col-lab.jpg'); background-position: center 30%;"></div>
+  </div>
+</section>
+
+<!-- SETTING THE STAGE -->
+<div class="arc-s" id="stage">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="arc-lbl">Today</div>
+    <h2 class="arc-h1">Setting the stage</h2>
+    <div class="stage">
+      <div>
+        <div class="card-head">Today's discussion</div>
+        <ul class="arw">
+          <li>Two early directions for the Lead the Impact theme.</li>
+          <li>Gut reactions. What's landing and what isn't?</li>
+          <li>A conversation about look, color, and tone.</li>
+        </ul>
+      </div>
+      <div class="stage-div"></div>
+      <div>
+        <div class="card-head dim">Down the road</div>
+        <ul class="arw">
+          <li>One direction, refined into a full identity system.</li>
+          <li>A toolkit your team can use for signage, print, and comms all year.</li>
+          <li>Slide templates, an intro video, and motion for Napa.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT WE HEARD -->
+<div class="arc-s" id="recap" style="background: var(--bg-2);">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="arc-lbl">Recap</div>
+    <h2 class="arc-h1">What we heard</h2>
+    <ul class="arw recap">
+      <li>Keep the focus on tangible actions leaders can take that will be felt across the organization, anchored in the 2030 Strategy: AI, customer-centric and people first.</li>
+      <li>A people-first approach, spotlighting the URUS team, customers, and producers.</li>
+      <li>The conference brand should be buttoned up and professional, with a bit of sophistication. We're staying away from cartoony or overly casual approaches.</li>
+      <li>No greenwashing. Green and gradients belong in the palette without being dominant.</li>
+      <li>A system that's easy to use and expand upon, for the conference and throughout 2027 communications. Fonts should work in Microsoft tools.</li>
+      <li>Consider nods to the URUS Family brands without adding distraction or too much complexity.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CONCEPT ONE: FULL SPECTRUM -->
+<div class="arc-s" id="concept-1">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="concept-num">Concept One</div>
+    <h2 class="arc-h1">Full Spectrum</h2>
+    <p class="concept-tag">An evolution of where URUS has been, sharpened and set in motion.</p>
+
+    <div class="concept-hero"><img src="img/c1-hero.jpg" class="zoomable" alt="Full Spectrum hero: the dot logomark and Lead the Impact wordmark in white on a moving gradient with a dot texture" /></div>
+
+    <div class="idea-lead">
+      <div class="idea-lead-lbl">The idea</div>
+      <p>URUS takes pride in its family of brands, people and customers. This concept brings them together in one living field of color, with people at the center of every frame. A mark made of circles gathers into place, growing up and to the right.</p>
+    </div>
+    <div class="idea-grid three">
+      <div class="idea"><h3>The mark</h3><p>Built from the &ldquo;blobs&rdquo; of past years, the circles are simplified and arranged in a pattern that feels abstract but intentional. They grow in scale from lower left to upper right, implying that people are coming together, organizing and becoming more impactful. It works standalone, paired with the wordmark, or as a quiet watermark.</p></div>
+      <div class="idea"><h3>Color in motion</h3><p>The gradient floods the full background. Green leads, then slowly drifts through blues, cyans and reds, so the whole family of brand colors are represented over time.</p></div>
+      <div class="idea"><h3>Texture and depth</h3><p>The circles from the mark are echoed in the background texture. Soft dots sit behind the content and shift slowly, adding dimension without competing with the messages or imagery. Large, translucent circles can also sit in the corner as a watermark.</p></div>
+      <div class="idea"><h3>Motion</h3><p>The mark is the starting point. Its circles can break apart, drift and settle into new patterns, then become the textured background. Even when nothing is on screen, the gradient and background dot patterns keep moving, slowly and subtly.</p></div>
+      <div class="idea"><h3>Type</h3><p>LEAD the IMPACT is set in a brand typeface. LEAD is the loudest word. IMPACT is stacked and italic, so the layout implies forward motion. Stacked it works on banners and in print. Stretched horizontally, it spans an ultra-wide screen.</p></div>
+      <div class="idea"><h3>People first</h3><p>Customers and the people across the family of brands appear in every application. Photos can be black and white to unify them, and they break out of rounded containers, informed by the overall URUS style guide. Brand logos and people photography can rotate through on screen, in squares or in circles that echo the mark.</p></div>
+    </div>
+
+    <div class="img-lbl sub-h">Logo family</div>
+    <p class="arc-body concept-copy full-copy">The mark and wordmark work together or on their own, in black on white and in white on gradient.</p>
+    <div class="concept-hero"><img src="img/c1-logo-family.jpg" class="zoomable" alt="Full Spectrum logo family: dot logomark and stacked and horizontal wordmarks, in black on white and white on gradient" /></div>
+
+    <div class="img-lbl sub-h">System inspiration</div>
+    <p class="arc-body concept-copy">A look at how color, texture and people can come together in a way that feels fluid and almost organic.</p>
+    <div class="frame inspo"><img src="img/c1-inspiration.jpg" class="zoomable" alt="Inspiration board: soft gradients, dot textures, and people photography in grids" /></div>
+
+    <div class="img-lbl sub-h">In context</div>
+    <figure class="ctx-fig stage-ctx-wrap">
+      <div class="stage-ctx"><img src="img/c1-reveal-stage.jpg" class="zoomable" alt="Ultra-wide screen with a moving gradient field, a grid of URUS family brand logos and faces, and Lead the Impact across the width" /></div>
+      <figcaption><span class="cap-lbl cap-inline">Ultra-wide screen:</span> A moving gradient field, a rotating mix of brand logos and faces, and the wordmark running across the width. The mark can break apart into the background dots.</figcaption>
+    </figure>
+    <figure class="ctx-fig ctx-solo">
+      <div class="frame"><img src="img/c1-banners.jpg" class="zoomable" alt="Two pull-up banners: a black-and-white portrait on the gradient, and a clean white version with a portrait breaking out of a rounded frame" /></div>
+      <figcaption><span class="cap-lbl">Banners</span>Portraits bursting out of their frames, in a full-gradient version and a clean white version to show flexibility of the system. The mark sits in the corner as a sign-off.</figcaption>
+    </figure>
+    <figure class="ctx-fig ctx-video">
+      <video src="video/c1-motion.mp4" poster="img/c1-motion-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Abstract gradient motion background in green, teal and purple"></video>
+      <figcaption><span class="cap-lbl">Motion example</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- CONCEPT TWO: BOLD CHANGE -->
+<div class="arc-s" id="concept-2" style="background: var(--bg-3);">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="concept-num">Concept Two</div>
+    <h2 class="arc-h1">Bold Change</h2>
+    <p class="concept-tag">A bold, geometric system with real people at the center.</p>
+
+    <div class="concept-hero"><img src="img/c2-reveal-barn.jpg" class="zoomable" alt="Bold Change reveal: Lead the Impact over a photo of a producer walking down a dairy barn aisle" /></div>
+
+    <div class="idea-lead">
+      <div class="idea-lead-lbl">The idea</div>
+      <p>Impact has a direction. The arrow says it plainly: up and to the right. Black, white and real people do the rest.</p>
+    </div>
+    <div class="idea-grid three">
+      <div class="idea"><h3>The arrow</h3><p>The logomark carries the weight of the letters and fits a perfect square, so the whole system is modular. It works as a container for photos or text, or as negative space knocked out of an image. It can sit flush to the edge of a piece or float with a margin that implies a border.</p></div>
+      <div class="idea"><h3>Grid and geometry</h3><p>Squares, long rectangles, sharp corners. The grid can be broken up many ways, and the tension comes from edges, margins and negative space.</p></div>
+      <div class="idea"><h3>People first</h3><p>Full-color photography, rooted in reality: real photos URUS has taken of scientists, farmers and teams. Photos sit in the same square and rectangle grid as the arrow.</p></div>
+      <div class="idea"><h3>Color</h3><p>Black and white do the heavy lifting, and the full-color photography brings the life. URUS green is the highlight, used sparingly as an accent. Colors from the other brands in the family can step in as accents too, so the wider family shows up without a heavy palette.</p></div>
+      <div class="idea"><h3>Type</h3><p>LEAD THE IMPACT in URUS&rsquo;s typeface, big and bold. &ldquo;THE&rdquo; turns on its side and stays inside the grid. It&rsquo;s simple, confident typography that makes a big impact.</p></div>
+      <div class="idea"><h3>Motion</h3><p>On screen, the photos and people are the story. Grids of people cycle through, with the arrow as a frame or a cutout. Visual interest comes from the photos changing out, the grid shifting, and the push and pull of margins led by the arrow.</p></div>
+    </div>
+
+    <div class="img-lbl sub-h">Logo family</div>
+    <p class="arc-body concept-copy full-copy">The mark and wordmark work together or on their own, in black on white, in white on black, and over photography.</p>
+    <div class="concept-hero"><img src="img/c2-logo-family.jpg" class="zoomable" alt="Bold Change logo family: logo lockups, arrow logomark with photo fill, and wordmarks, in black on white and white on black" /></div>
+
+    <div class="img-lbl sub-h">System inspiration</div>
+    <p class="arc-body concept-copy">A look at how a simple, bold system can come to life across different moments and touchpoints.</p>
+    <div class="frame inspo"><img src="img/c2-inspiration.jpg" class="zoomable" alt="Inspiration board: bold arrow and chevron shapes used as photo frames and graphic patterns" /></div>
+
+    <div class="img-lbl sub-h">In context</div>
+    <figure class="ctx-fig stage-ctx-wrap">
+      <div class="stage-ctx"><img src="img/c2-reveal-stage.jpg" class="zoomable" alt="Lead the Impact on the main stage screen, with producers, a lab researcher, and the URUS logo in a photo grid" /></div>
+      <figcaption><span class="cap-lbl cap-inline">Ultra-wide screen:</span> Rotating photo grids and the wordmark across the width, with URUS anchored in its square.</figcaption>
+    </figure>
+    <figure class="ctx-fig ctx-solo">
+      <div class="frame"><img src="img/c2-banners.jpg" class="zoomable" alt="Two pull-up banners: one with an arrow-shaped photo cutout, one with a full-bleed photo of producers walking" /></div>
+      <figcaption><span class="cap-lbl">Banners</span>One full-bleed photo with the arrow as a border or cutout, and one clean white with the arrow knocking out the photo.</figcaption>
+    </figure>
+    <figure class="ctx-fig ctx-video">
+      <video src="video/c2-motion.mp4" poster="img/c2-motion-poster.jpg" controls muted playsinline preload="metadata" aria-label="Motion example: photos in a shifting split-screen grid with bold type"></video>
+      <figcaption><span class="cap-lbl">Motion example</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- CONCEPT REVIEW -->
+<div class="arc-s" id="thoughts" style="background: var(--bg-2);">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="arc-lbl">Discussion</div>
+    <h2 class="arc-h1">Concept review</h2>
+    <div class="feedback">
+      <div>
+        <div class="img-lbl sub-name">Concept 1: Full Spectrum</div>
+        <div class="review-img"><img src="img/c1-hero.jpg" class="zoomable" alt="Concept One: Full Spectrum hero" /></div>
+      </div>
+      <div>
+        <div class="img-lbl sub-name">Concept 2: Bold Change</div>
+        <div class="review-img"><img src="img/c2-reveal-barn.jpg" class="zoomable" alt="Concept Two: Bold Change reveal" /></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEXT STEPS -->
+<div class="arc-s" id="next">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="arc-lbl">Next steps for conference branding</div>
+    <h2 class="arc-h1">What's next</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-body"><h3>Concept selection and initial feedback</h3><p>Choose a direction and share one set of combined notes.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-body"><h3>Deliver starter files</h3><p>Logo, color, and type for the selected direction.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-body"><h3>Deliver full identity system</h3><p>Lockups, patterns, textures, and usage rules.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-body"><h3>Deliver slide templates, video, and motion graphics</h3><p>Final files for the main stage and screens in Napa.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOWNLOADS (grayed out until files are ready) -->
+<div class="arc-s" id="downloads" style="background: var(--bg-3);">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="arc-lbl">Downloads</div>
+    <h2 class="arc-h1">Theme files</h2>
+    <p class="arc-body">Files can be accessed here as they're finalized, ready to share with your team and vendors.</p>
+    <div class="dl-stack">
+      <div class="dl-card dl-soon">
+        <div><div class="dl-title">Starter files</div><div class="dl-desc">Logo, color, and type.</div></div>
+        <span class="dl-tag">Coming soon</span>
+      </div>
+      <div class="dl-card dl-soon">
+        <div><div class="dl-title">Identity system</div><div class="dl-desc">Lockups, patterns, textures, and usage rules.</div></div>
+        <span class="dl-tag">Coming soon</span>
+      </div>
+      <div class="dl-card dl-soon">
+        <div><div class="dl-title">Slide templates</div><div class="dl-desc">Editable PowerPoint layouts for Good to Great.</div></div>
+        <span class="dl-tag">Coming soon</span>
+      </div>
+    </div>
+    <p class="dl-note">Questions or missing something? Reach out to Big Sis.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="chip">Confidential</span>
+    </div>
+    <span class="footer-credit">Big Sis Creative Studio × URUS · Lead the Impact · Good to Great 2027</span>
+  </div>
+</footer>
+
+<!-- ARCHIVE: PREVIOUS PRESENTATIONS
+     When Presentation 02 goes up, move the Presentation 01 sections into a drawer here:
+
+<div id="archive">
+<div class="archive-section">
+  <button class="archive-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
+    <span>Presentation 01: Concept Review</span>
+    <span class="archive-chevron">↓</span>
+  </button>
+  <div class="archive-panel">
+    ...sections...
+  </div>
+</div>
+</div>
+-->
+
+<div class="lightbox-overlay" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="" />
+</div>
+<script>
+  document.querySelectorAll('img.zoomable').forEach(function (img) {
+    img.addEventListener('click', function () {
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+  /* no orphans: keep the last two words together */
+  document.querySelectorAll('p, li, .dl-desc, .date-d').forEach(function (el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = w.nextNode())) { if (n.nodeValue.trim()) last = n; }
+    if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+)(\s*)$/, '\u00A0$1$2');
+  });
+</script>
+</body>
+</html>
