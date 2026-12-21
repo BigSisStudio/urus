@@ -172,6 +172,15 @@
     .ctx-video { max-width: 900px; margin-top: 36px; }
     .ctx-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
     .concept-copy.full-copy { max-width: none; text-wrap: wrap; }
+    .motion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; max-width: 900px; margin-top: 36px; }
+    .motion-grid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+    .motion-grid .ctx-fig figcaption { margin-top: 10px; }
+    @media (max-width: 700px) { .motion-grid { grid-template-columns: 1fr; } }
+    .play-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; aspect-ratio: 16 / 9; background: #000; color: #fff; text-decoration: none; }
+    .play-btn { width: 64px; height: 64px; border-radius: 50%; background: var(--white); position: relative; transition: transform .2s; }
+    .play-btn::after { content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--black); }
+    .play-card:hover .play-btn { transform: scale(1.08); }
+    .play-txt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     .todo-note { color: var(--orange, #dd7e26); font-style: italic; }
     .ctx-solo .frame { padding: 0; }
     .cap-lbl.cap-inline { display: inline; margin: 0; }
@@ -401,10 +410,23 @@
       <div class="frame"><img src="img/c1-banners.jpg" class="zoomable" alt="Two pull-up banners: a black-and-white portrait on the gradient, and a clean white version with a portrait breaking out of a rounded frame" /></div>
       <figcaption><span class="cap-lbl">Banners</span>Portraits bursting out of their frames, in a full-gradient version and a clean white version to show flexibility of the system. The mark sits in the corner as a sign-off.</figcaption>
     </figure>
-    <figure class="ctx-fig ctx-video">
-      <video src="video/c1-motion.mp4" poster="img/c1-motion-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Abstract gradient motion background in green, teal and purple"></video>
-      <figcaption><span class="cap-lbl">Motion example</span></figcaption>
-    </figure>
+    <div class="motion-grid">
+      <figure class="ctx-fig">
+        <video src="video/c1-motion.mp4" poster="img/c1-motion-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Abstract gradient motion background in green, teal and purple"></video>
+        <figcaption><span class="cap-lbl">Motion example 1</span></figcaption>
+      </figure>
+      <figure class="ctx-fig">
+        <video src="video/c1-dots.mp4" poster="img/c1-dots-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dot animations: small groups of white dots pulsing and rearranging on black"></video>
+        <figcaption><span class="cap-lbl">Motion example 2</span></figcaption>
+      </figure>
+      <figure class="ctx-fig">
+        <a class="play-card" href="https://app.envato.com/search/video-templates/8f4317a1-e5b8-4405-a70b-cfc7e0a43768" target="_blank" rel="noopener" aria-label="Play the circle and dots motion example on Envato (opens in a new tab)">
+          <span class="play-btn" aria-hidden="true"></span>
+          <span class="play-txt">Play example</span>
+        </a>
+        <figcaption><span class="cap-lbl">Motion example 3</span></figcaption>
+      </figure>
+    </div>
   </div>
 </div>
 
