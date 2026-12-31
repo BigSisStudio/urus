@@ -93,9 +93,9 @@
     }
 
     /* SECTIONS */
-    .arc-s { padding: 72px 0; scroll-margin-top: 60px; }
+    .arc-s { padding: 52px 0; scroll-margin-top: 60px; }
     .arc-w { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
-    @media (max-width: 700px) { .arc-w { padding: 0 24px; } .arc-s { padding: 56px 0; } }
+    @media (max-width: 700px) { .arc-w { padding: 0 24px; } .arc-s { padding: 40px 0; } }
     .sec-bar { width: 48px; height: 4px; background: var(--green); margin-bottom: 16px; }
     .arc-lbl { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
     .arc-h1 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 700; line-height: 1.15; color: var(--text); margin-bottom: 16px; }
@@ -181,6 +181,39 @@
     .play-btn::after { content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--black); }
     .play-card:hover .play-btn { transform: scale(1.08); }
     .play-txt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .fb-cols { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 40px; margin-top: 24px; align-items: start; }
+    @media (max-width: 800px) { .fb-cols { grid-template-columns: 1fr; gap: 24px; } .fb-cols .stage-div { display: none; } }
+    .idea-pick { font-size: 20px; margin-top: 8px; }
+    .idea-pick strong { color: var(--green); }
+    .fb-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); max-width: none; }
+    .explore-list { margin-top: 24px; }
+    .explore { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+    .explore:first-child { padding-top: 8px; }
+    .explore-head { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start; margin-bottom: 18px; }
+    .explore-head h3 { font-size: 20px; margin: 0 0 6px; }
+    .explore-lead { margin: 0; color: var(--text-dim); }
+    .ph-box { border: 2px dashed var(--orange); background: rgba(255,255,255,.6); aspect-ratio: 16 / 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; }
+    .ph-tag { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+    .ph-txt { color: var(--orange); font-style: italic; max-width: 520px; }
+    .step.done .step-num { color: var(--gray, #7a848b); }
+    .step.done h3 { text-decoration: line-through; text-decoration-color: var(--green); color: var(--text-dim); }
+    .arc-intro { background: var(--bg-2); }
+    .ctx-wide { max-width: none; margin: 0; }
+    .ctx-wide img { width: 100%; height: auto; display: block; }
+    .ctx-ex { margin-top: 48px; }
+    .app-notes + .ctx-ex { margin-top: 28px; }
+    .feedback.three { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) { .feedback.three { grid-template-columns: 1fr; } }
+    .app-notes { max-width: 760px; margin: 18px 0 8px; }
+    .motion-sub { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--rule); scroll-margin-top: 60px; }
+    .motion-notes { max-width: none; margin: 16px 0 8px; columns: 2; column-gap: 48px; }
+    .motion-notes > li { break-inside: avoid; }
+    @media (max-width: 800px) { .motion-notes { columns: 1; } }
+    .motion-cycle { margin: 10px 0 4px; }
+    .motion-cycle li { margin-bottom: 6px; }
+    .inline-link { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .r2-motion { max-width: none; margin-top: 8px; }
+    .r2-motion video { outline: 1px solid var(--rule); outline-offset: -1px; }
     .todo-note { color: var(--orange, #dd7e26); font-style: italic; }
     .ctx-solo .frame { padding: 0; }
     .cap-lbl.cap-inline { display: inline; margin: 0; }
@@ -285,7 +318,8 @@
     img.zoomable:hover { opacity: .85; }
     .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 40px; z-index: 9999; cursor: zoom-out; }
     .lightbox-overlay.open { display: flex; }
-    .lightbox-overlay img { max-width: 92%; max-height: 92%; }
+    .lightbox-overlay img, .lightbox-overlay video { max-width: 92%; max-height: 92%; }
+    video.zoomable { cursor: zoom-in; }
 
     p, li, .dl-desc { text-wrap: pretty; }
     h1, h2, h3 { text-wrap: balance; }
@@ -296,15 +330,17 @@
 <nav>
   <div class="nav-left">
     <span class="nav-project">URUS / Good to Great 2027</span>
+    <a class="nav-ext" href="https://claude.ai/artifact/8zCixWqGbHq2uySgFLULUS" target="_blank" rel="noopener noreferrer">Project tracker</a>
     <a class="nav-ext" href="https://urusglobal.sharepoint.com/sites/URUSGoodtoGreatDays/Shared%20Documents/January%202027%20-%20Napa/Content/Creative%20Design%20-%20Big%20Sis" target="_blank" rel="noopener noreferrer">SharePoint</a>
   </div>
   <div class="nav-links">
     <a href="#stage">Today</a>
     <a href="#recap">Recap</a>
-    <a href="#concept-1">Concept One</a>
-    <a href="#concept-2">Concept Two</a>
+    <a href="#concept-1">Directions</a>
+    <a href="#review">Discussion</a>
     <a href="#next">Next steps</a>
     <a href="#downloads">Downloads</a>
+    <a href="#archive">Archive</a>
   </div>
 </nav>
 
@@ -313,7 +349,7 @@
     <div class="hero-logo-tile"><img src="img/urus-logo-rgb.png" alt="URUS" /></div>
     <div class="hero-inner">
       <h1 class="hero-h1"><span>Lead the</span>Impact</h1>
-      <div class="hero-review">Concept Review / December 21, 2026</div>
+      <div class="hero-review">Concept Revision Review / December 31, 2026</div>
       <div class="hero-event">Good to Great Leadership Conference 2027</div>
       <div class="hero-place">Napa, California<br>January 25&ndash;29, 2027</div>
     </div>
@@ -330,23 +366,23 @@
   <div class="arc-w">
     <div class="sec-bar"></div>
     <div class="arc-lbl">Today</div>
-    <h2 class="arc-h1">Setting the stage</h2>
+    <h2 class="arc-h1">What we&rsquo;re reviewing</h2>
     <div class="stage">
       <div>
         <div class="card-head">Today's discussion</div>
         <ul class="arw">
-          <li>Two early directions for the Lead the Impact theme.</li>
-          <li>Gut reactions. What's landing and what isn't?</li>
-          <li>A conversation about look, color, and tone.</li>
+          <li>A recap of your notes on Bold Change.</li>
+          <li>Three logomark directions based on Bold Change feedback, and a look at how the system can come to life.</li>
+          <li>Agreement on what moves forward into starter files.</li>
         </ul>
       </div>
       <div class="stage-div"></div>
       <div>
         <div class="card-head dim">Down the road</div>
         <ul class="arw">
-          <li>One direction, refined into a full identity system.</li>
-          <li>A toolkit your team can use for signage, print, and comms all year.</li>
-          <li>Slide templates, an intro video, and motion for Napa.</li>
+          <li>Starter files: logo, color and type.</li>
+          <li>A full identity system your team can use all year.</li>
+          <li>Slide templates, an intro video and motion for Napa.</li>
         </ul>
       </div>
     </div>
@@ -354,140 +390,212 @@
 </div>
 
 <!-- WHAT WE HEARD -->
-<div class="arc-s" id="recap" style="background: var(--bg-2);">
+<div class="arc-s" id="recap">
   <div class="arc-w">
     <div class="sec-bar"></div>
     <div class="arc-lbl">Recap</div>
     <h2 class="arc-h1">What we heard</h2>
-    <ul class="arw recap">
-      <li>Keep the focus on tangible actions leaders can take that will be felt across the organization, anchored in the 2030 Strategy: AI, customer-centric and people first.</li>
-      <li>A people-first approach, spotlighting the URUS team, customers, and producers.</li>
-      <li>The conference brand should be buttoned up and professional, with a bit of sophistication. We're staying away from cartoony or overly casual approaches.</li>
-      <li>No greenwashing. Green and gradients belong in the palette without being dominant.</li>
-      <li>A system that's easy to use and expand upon, for the conference and throughout 2027 communications. Fonts should work in Microsoft tools.</li>
-      <li>Consider nods to the URUS Family brands without adding distraction or too much complexity.</li>
-    </ul>
+    <p class="idea-pick">Your direction: <strong>Concept 2, Bold Change</strong></p>
+    <div class="fb-cols">
+      <div>
+        <div class="card-head">What's working</div>
+        <ul class="arw">
+          <li>People first. Real photos of URUS scientists, farmers and teams.</li>
+          <li>It's fresh, unlike anything URUS has done before.</li>
+          <li>Tight and modular. The square logomark and grid keep it simple and flexible.</li>
+          <li>It works for every audience: URUS-branded, brand-specific or all-brands.</li>
+          <li>A neutral base with brand accents. Black and white lead, with URUS green and a brand color on each arrow or tile.</li>
+          <li>The arrow as a frame that holds a photo and gives the wordmark a real symbol.</li>
+        </ul>
+      </div>
+      <div class="stage-div"></div>
+      <div>
+        <div class="card-head">What to refine</div>
+        <ul class="arw">
+          <li>Explore arrow alternatives that keep &ldquo;up and to the right,&rdquo; still hold a photo, and can be built into the wordmark.</li>
+          <li>More energy and warmth, while staying professional and polished.</li>
+          <li>Show how the family brands and agriculture come through, beyond the photos.</li>
+          <li>Motion for the Napa screens that relies little or not at all on photography.</li>
+          <li>From the Full Spectrum concept, we're carrying forward what you liked about the movement and texture of the dots.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- CONCEPT ONE: FULL SPECTRUM -->
+<!-- ROUND 2 CONCEPT 1 -->
 <div class="arc-s" id="concept-1">
   <div class="arc-w">
     <div class="sec-bar"></div>
-    <div class="concept-num">Concept One</div>
-    <h2 class="arc-h1">Full Spectrum</h2>
-    <p class="concept-tag">An evolution of where URUS has been, sharpened and set in motion.</p>
+    <div class="arc-lbl">Directions</div>
+    <h2 class="arc-h1">Rise</h2>
 
-    <div class="concept-hero"><img src="img/c1-hero.jpg" class="zoomable" alt="Full Spectrum hero: the dot logomark and Lead the Impact wordmark in white on a moving gradient with a dot texture" /></div>
-
-    <div class="idea-lead">
-      <div class="idea-lead-lbl">The idea</div>
-      <p>URUS takes pride in its family of brands, people and customers. This concept brings them together in one living field of color, with people at the center of every frame. A mark made of circles gathers into place, growing up and to the right.</p>
-    </div>
-    <div class="idea-grid three">
-      <div class="idea"><h3>The mark</h3><p>Built from the &ldquo;blobs&rdquo; of past years, the circles are simplified and arranged in a pattern that feels abstract but intentional. They grow in scale from lower left to upper right, implying that people are coming together, organizing and becoming more impactful. It works standalone, paired with the wordmark, or as a quiet watermark.</p></div>
-      <div class="idea"><h3>Color in motion</h3><p>The gradient floods the full background. Green leads, then slowly drifts through blues, cyans and reds, so the whole family of brand colors are represented over time.</p></div>
-      <div class="idea"><h3>Texture and depth</h3><p>The circles from the mark are echoed in the background texture. Soft dots sit behind the content and shift slowly, adding dimension without competing with the messages or imagery. Large, translucent circles can also sit in the corner as a watermark.</p></div>
-      <div class="idea"><h3>Motion</h3><p>The mark is the starting point. Its circles can break apart, drift and settle into new patterns, then become the textured background. Even when nothing is on screen, the gradient and background dot patterns keep moving, slowly and subtly.</p></div>
-      <div class="idea"><h3>Type</h3><p>LEAD the IMPACT is set in a brand typeface. LEAD is the loudest word. IMPACT is stacked and italic, so the layout implies forward motion. Stacked it works on banners and in print. Stretched horizontally, it spans an ultra-wide screen.</p></div>
-      <div class="idea"><h3>People first</h3><p>Customers and the people across the family of brands appear in every application. Photos can be black and white to unify them, and they break out of rounded containers, informed by the overall URUS style guide. Brand logos and people photography can rotate through on screen, in squares or in circles that echo the mark.</p></div>
-    </div>
+    <div class="concept-hero"><img src="img/r2-c1-hero.jpg" class="zoomable" alt="Curved Arrow hero: Lead the Impact with a curved arrow, in white over a photo of a farm family standing in a dairy barn" /></div>
 
     <div class="img-lbl sub-h">Logo family</div>
-    <p class="arc-body concept-copy full-copy">The mark and wordmark work together or on their own, in black on white and in white on gradient.</p>
-    <div class="concept-hero"><img src="img/c1-logo-family.jpg" class="zoomable" alt="Full Spectrum logo family: dot logomark and stacked and horizontal wordmarks, in black on white and white on gradient" /></div>
-
-    <div class="img-lbl sub-h">System inspiration</div>
-    <p class="arc-body concept-copy">A look at how color, texture and people can come together in a way that feels fluid and almost organic.</p>
-    <div class="frame inspo"><img src="img/c1-inspiration.jpg" class="zoomable" alt="Inspiration board: soft gradients, dot textures, and people photography in grids" /></div>
+    <div class="concept-hero"><img src="img/r2-c1-logo-family.jpg" class="zoomable" alt="Curved Arrow logo family: lockups and logomark in URUS green, black and white, a photo-filled arrow, and alternate brand colors for Alta, Peak and TransOva" /></div>
 
     <div class="img-lbl sub-h">In context</div>
-    <figure class="ctx-fig stage-ctx-wrap">
-      <div class="stage-ctx"><img src="img/c1-reveal-stage.jpg" class="zoomable" alt="Ultra-wide screen with a moving gradient field, a grid of URUS family brand logos and faces, and Lead the Impact across the width" /></div>
-      <figcaption><span class="cap-lbl cap-inline">Ultra-wide screen:</span> A moving gradient field, a rotating mix of brand logos and faces, and the wordmark running across the width. The mark can break apart into the background dots.</figcaption>
+    <figure class="ctx-fig ctx-wide">
+      <img src="img/r2-c1-ultrawide.jpg" class="zoomable" alt="Ultra-wide screen: a farmer and child in a pasture with cattle, a teal curved arrow and Lead the Impact wordmark, and a grid with the URUS logo and portraits" />
+      <figcaption><span class="cap-lbl">Ultra-wide screen</span></figcaption>
     </figure>
-    <figure class="ctx-fig ctx-solo">
-      <div class="frame"><img src="img/c1-banners.jpg" class="zoomable" alt="Two pull-up banners: a black-and-white portrait on the gradient, and a clean white version with a portrait breaking out of a rounded frame" /></div>
-      <figcaption><span class="cap-lbl">Banners</span>Portraits bursting out of their frames, in a full-gradient version and a clean white version to show flexibility of the system. The mark sits in the corner as a sign-off.</figcaption>
-    </figure>
-    <div class="motion-grid">
+  <div class="img-lbl sub-h">Logo animation</div>
+    <div class="motion-grid r2-motion">
       <figure class="ctx-fig">
-        <video src="video/c1-motion.mp4" poster="img/c1-motion-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Abstract gradient motion background in green, teal and purple"></video>
-        <figcaption><span class="cap-lbl">Motion example 1</span></figcaption>
+        <video src="video/r2-rise-1.mp4" poster="img/r2-rise-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Curved strokes that sweep around and settle into a white wordmark on purple"></video>
       </figure>
       <figure class="ctx-fig">
-        <video src="video/c1-dots.mp4" poster="img/c1-dots-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dot animations: small groups of white dots pulsing and rearranging on black"></video>
-        <figcaption><span class="cap-lbl">Motion example 2</span></figcaption>
-      </figure>
-      <figure class="ctx-fig">
-        <video src="video/c1-particles.mp4" poster="img/c1-particles-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Flowing waves made of glowing dots, shifting through blue, purple, red and teal"></video>
-        <figcaption><span class="cap-lbl">Motion example 3</span></figcaption>
+        <video src="video/r2-rise-2.mp4" poster="img/r2-rise-2-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A purple square that folds and swoops into a curved arrow mark beside a wordmark"></video>
       </figure>
     </div>
   </div>
 </div>
 
-<!-- CONCEPT TWO: BOLD CHANGE -->
+<!-- ROUND 2 CONCEPT 2 -->
 <div class="arc-s" id="concept-2" style="background: var(--bg-3);">
   <div class="arc-w">
     <div class="sec-bar"></div>
-    <div class="concept-num">Concept Two</div>
-    <h2 class="arc-h1">Bold Change</h2>
-    <p class="concept-tag">A bold, geometric system with real people at the center.</p>
+    <h2 class="arc-h1">Fly</h2>
 
-    <div class="concept-hero"><img src="img/c2-reveal-barn.jpg" class="zoomable" alt="Bold Change reveal: Lead the Impact over a photo of a producer walking down a dairy barn aisle" /></div>
-
-    <div class="idea-lead">
-      <div class="idea-lead-lbl">The idea</div>
-      <p>Impact has a direction. The arrow says it plainly: up and to the right.</p>
-    </div>
-    <div class="idea-grid three">
-      <div class="idea"><h3>The arrow</h3><p>The logomark carries the weight of the letters and fits a perfect square, so the whole system is modular. It works as a container for photos or text, or as negative space knocked out of an image. It can sit flush to the edge of a piece or float with a margin that implies a border.</p></div>
-      <div class="idea"><h3>Grid and geometry</h3><p>Squares, long rectangles, sharp corners. The grid can be broken up many ways, and the tension comes from edges, margins and negative space.</p></div>
-      <div class="idea"><h3>People first</h3><p>Full-color photography, rooted in reality: real photos URUS has taken of scientists, farmers and teams. Photos sit in the same square and rectangle grid as the arrow.</p></div>
-      <div class="idea"><h3>Color</h3><p>Black and white do the heavy lifting, and the full-color photography brings the life. URUS green is the highlight, used sparingly as an accent. Colors from the other brands in the family can step in as accents too, so the wider family shows up without a heavy palette.</p></div>
-      <div class="idea"><h3>Type</h3><p>LEAD THE IMPACT in URUS&rsquo;s typeface, big and bold. &ldquo;THE&rdquo; turns on its side and stays inside the grid. It&rsquo;s simple, confident typography that makes a big impact.</p></div>
-      <div class="idea"><h3>Motion</h3><p>On screen, the photos and people are the story. Grids of people cycle through, with the arrow as a frame or a cutout. Visual interest comes from the photos changing out, the grid shifting, and the push and pull of margins led by the arrow.</p></div>
-    </div>
+    <div class="concept-hero"><img src="img/r2-c3-hero.jpg" class="zoomable" alt="Flock hero: Lead the Impact in white with a white leaf-shaped arrow mark, over a photo of a farm family standing in a dairy barn" /></div>
 
     <div class="img-lbl sub-h">Logo family</div>
-    <p class="arc-body concept-copy full-copy">The mark and wordmark work together or on their own, in black on white, in white on black, and over photography.</p>
-    <div class="concept-hero"><img src="img/c2-logo-family.jpg" class="zoomable" alt="Bold Change logo family: logo lockups, arrow logomark with photo fill, and wordmarks, in black on white and white on black" /></div>
-
-    <div class="img-lbl sub-h">System inspiration</div>
-    <p class="arc-body concept-copy">A look at how a simple, bold system can come to life across different moments and touchpoints.</p>
-    <div class="frame inspo"><img src="img/c2-inspiration.jpg" class="zoomable" alt="Inspiration board: bold arrow and chevron shapes used as photo frames and graphic patterns" /></div>
+    <div class="concept-hero"><img src="img/r2-c3-logo-family.jpg" class="zoomable" alt="Flock logo family: lockups with a leaf-shaped arrow mark, the logomark in formation in brand colors with photo fills, and inverse versions on black" /></div>
 
     <div class="img-lbl sub-h">In context</div>
-    <figure class="ctx-fig stage-ctx-wrap">
-      <div class="stage-ctx"><img src="img/c2-reveal-stage.jpg" class="zoomable" alt="Lead the Impact on the main stage screen, with producers, a lab researcher, and the URUS logo in a photo grid" /></div>
-      <figcaption><span class="cap-lbl cap-inline">Ultra-wide screen:</span> Rotating photo grids and the wordmark across the width, with URUS anchored in its square.</figcaption>
+    <figure class="ctx-fig ctx-wide">
+      <img src="img/r2-c3-ultrawide.jpg" class="zoomable" alt="Ultra-wide screen: the URUS logo, a green gradient sweep and the Lead the Impact wordmark with its mark on a light dotted background" />
+      <figcaption><span class="cap-lbl">Ultra-wide screen</span></figcaption>
     </figure>
-    <figure class="ctx-fig ctx-solo">
-      <div class="frame"><img src="img/c2-banners.jpg" class="zoomable" alt="Two pull-up banners: one with an arrow-shaped photo cutout, one with a full-bleed photo of producers walking" /></div>
-      <figcaption><span class="cap-lbl">Banners</span>One full-bleed photo with the arrow as a border or cutout, and one clean white with the arrow knocking out the photo.</figcaption>
-    </figure>
-    <figure class="ctx-fig ctx-video">
-      <video src="video/c2-motion.mp4" poster="img/c2-motion-poster.jpg" controls muted playsinline preload="metadata" aria-label="Motion example: photos in a shifting split-screen grid with bold type"></video>
-      <figcaption><span class="cap-lbl">Motion example</span></figcaption>
-    </figure>
+  <div class="img-lbl sub-h">Logo animation</div>
+    <div class="motion-grid r2-motion">
+      <figure class="ctx-fig">
+        <video src="video/r2-fly-1.mp4" poster="img/r2-fly-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tiny particles gathering into a line-drawn winged mark on black, then dissolving"></video>
+      </figure>
+      <figure class="ctx-fig">
+        <video src="video/r2-fly-2.mp4" poster="img/r2-fly-2-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A bold letter R and dots that roll, fade and build into a wordmark on bright green"></video>
+      </figure>
+    </div>
   </div>
 </div>
 
-<!-- CONCEPT REVIEW -->
-<div class="arc-s" id="thoughts" style="background: var(--bg-2);">
+<!-- ROUND 2 CONCEPT 3 -->
+<div class="arc-s" id="concept-3">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <h2 class="arc-h1">Foundation</h2>
+
+    <div class="concept-hero"><img src="img/r2-c2-hero.jpg" class="zoomable" alt="Arrow Window hero: Lead the Impact in white with a green square arrow mark, over a photo of a farm family standing in a dairy barn" /></div>
+
+    <div class="img-lbl sub-h">Logo family</div>
+    <div class="concept-hero"><img src="img/r2-c2-logo-family.jpg" class="zoomable" alt="Arrow Window logo family: lockups with a square arrow mark, logomarks in URUS green and Alta, Peak and TransOva colors, photo containers, inverse and one-color versions" /></div>
+
+    <div class="img-lbl sub-h">In context</div>
+    <figure class="ctx-fig ctx-wide">
+      <img src="img/r2-c2-ultrawide.jpg" class="zoomable" alt="Ultra-wide screen: two people walking through tall grass with cattle at sunset, the Lead the Impact wordmark, the URUS logo and the square arrow mark" />
+      <figcaption><span class="cap-lbl">Ultra-wide screen</span></figcaption>
+    </figure>
+
+
+
+  <div class="img-lbl sub-h">Logo animation</div>
+    <div class="motion-grid r2-motion">
+      <figure class="ctx-fig">
+        <video src="video/r2-logo-1.mp4" poster="img/r2-logo-1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="An arrow mark inside a black clover shape that builds and breaks apart on a soft gradient"></video>
+      </figure>
+      <figure class="ctx-fig">
+        <video src="video/r2-logo-2.mp4" poster="img/r2-logo-2-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Simple circles that grow, split and roll into place to reveal a mark"></video>
+      </figure>
+      <figure class="ctx-fig">
+        <video src="video/r2-logo-3.mp4" poster="img/r2-logo-3-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Two gradient quarter-circle shapes that slide in and lock together on dark green"></video>
+      </figure>
+      <figure class="ctx-fig">
+        <video src="video/r2-logo-4.mp4" poster="img/r2-logo-4-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A blue circle that shrinks, bounces and expands to reveal a bold angled mark with a yellow corner"></video>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- ROUND 2 CONCEPT REVIEW -->
+<div class="arc-s" id="review" style="background: var(--bg-2);">
   <div class="arc-w">
     <div class="sec-bar"></div>
     <div class="arc-lbl">Discussion</div>
-    <h2 class="arc-h1">Concept review</h2>
-    <div class="feedback">
+    <h2 class="arc-h1">Direction review</h2>
+    <div class="feedback three">
       <div>
-        <div class="img-lbl sub-name">Concept 1: Full Spectrum</div>
-        <div class="review-img"><img src="img/c1-hero.jpg" class="zoomable" alt="Concept One: Full Spectrum hero" /></div>
+        <div class="img-lbl sub-name">Rise</div>
+        <div class="review-img"><img src="img/r2-c1-hero.jpg" class="zoomable" alt="Rise hero" /></div>
       </div>
       <div>
-        <div class="img-lbl sub-name">Concept 2: Bold Change</div>
-        <div class="review-img"><img src="img/c2-reveal-barn.jpg" class="zoomable" alt="Concept Two: Bold Change reveal" /></div>
+        <div class="img-lbl sub-name">Fly</div>
+        <div class="review-img"><img src="img/r2-c3-hero.jpg" class="zoomable" alt="Fly hero" /></div>
+      </div>
+      <div>
+        <div class="img-lbl sub-name">Foundation</div>
+        <div class="review-img"><img src="img/r2-c2-hero.jpg" class="zoomable" alt="Foundation hero" /></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLICATIONS -->
+<div class="arc-s" id="applications">
+  <div class="arc-w">
+    <div class="sec-bar"></div>
+    <div class="arc-lbl">Applications</div>
+    <h2 class="arc-h1">Possibilities</h2>
+    <p class="arc-body">An early look at how Bold Change could come to life for URUS.</p>
+    <ul class="arw app-notes">
+      <li>Shown with Foundation, but easy to adapt to Rise or Fly.</li>
+      <li>Nothing is final. Layouts, colors and copy are placeholders and will be refined as we build the system.</li>
+      <li>Shows how the family of brands comes through, with and without photos, including screens that lean on fewer photos.</li>
+      <li>Color recommendations bring energy and warmth while staying professional and polished.</li>
+    </ul>
+
+    <figure class="ctx-fig ctx-wide ctx-ex">
+      <img src="img/r2-aw-slides.jpg" class="zoomable" alt="Presentation slide examples: a vision slide with the arrow over a photo, a stats slide in purple, a breakouts slide with brand-colored tracks, and a keynote speaker slide" />
+    </figure>
+
+    <figure class="ctx-fig ctx-wide ctx-ex">
+      <img src="img/r2-aw-signage.jpg" class="zoomable" alt="Signage examples: four pull-up banners, a wide banner mixing photos with Alta and TransOva brand panels, and value and URUS Family layouts" />
+    </figure>
+
+    <figure class="ctx-fig ctx-wide ctx-ex">
+      <img src="img/r2-aw-patterns.jpg" class="zoomable" alt="Pattern examples: the square arrow mark repeated as tonal patterns in black, green, blue, purple, red and teal" />
+    </figure>
+
+    <div class="motion-sub" id="motion">
+      <h2 class="arc-h1">Motion</h2>
+      <p class="arc-body">These notes apply to ambient screen motion only. The intro video is separate and will carry a different energy.</p>
+      <ul class="arw motion-notes">
+        <li>Plays at walk-in, breaks and transitions, never while someone is speaking.</li>
+        <li>A &ldquo;living screen&rdquo; grounded in the people, land and herds behind URUS.</li>
+        <li>Cycles between:
+          <ul class="arw motion-cycle">
+            <li>Immersive full scenes with subtle movement</li>
+            <li>Photo montages: people, places and brand family highlights, with infographics</li>
+            <li>Graphics: color sweeps, brand logos and quotes</li>
+          </ul>
+        </li>
+        <li>Organic transitions inspired by the scene, like a breeze or rippling water.</li>
+        <li>Built on an invisible tile grid, revealed only through movement.</li>
+        <li>Works without photos: color tiles and grids shift, and headlines build tile by tile.</li>
+        <li>The logo arrow animates with purpose, shaped by the scene and context.</li>
+      </ul>
+      <div class="img-lbl sub-h">Transitions and backgrounds</div>
+      <p class="arc-body full-copy" style="max-width:none; margin-bottom:24px;">Examples of how transitions and backgrounds could work.</p>
+      <div class="motion-grid r2-motion">
+        <figure class="ctx-fig">
+          <video src="video/r2-motion-herd.mp4" poster="img/r2-motion-herd-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Cattle grazing in a sunlit pasture with subtle movement"></video>
+        </figure>
+        <figure class="ctx-fig">
+          <video src="video/r2-motion-scene.mp4" poster="img/r2-motion-scene-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A woman sitting on a vintage car in a field at sunset, with subtle movement"></video>
+        </figure>
+        <figure class="ctx-fig">
+          <video src="video/r2-motion-grid.mp4" poster="img/r2-motion-grid-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gold tile grid that dissolves and rebuilds, with no photos"></video>
+        </figure>
       </div>
     </div>
   </div>
@@ -500,10 +608,11 @@
     <div class="arc-lbl">Next steps for conference branding</div>
     <h2 class="arc-h1">What's next</h2>
     <div class="steps">
-      <div class="step"><div class="step-num">01</div><div class="step-body"><h3>Concept selection and initial feedback</h3><p>Choose a direction and share one set of combined notes.</p></div></div>
-      <div class="step"><div class="step-num">02</div><div class="step-body"><h3>Deliver starter files</h3><p>Logo, color, and type for the selected direction.</p></div></div>
-      <div class="step"><div class="step-num">03</div><div class="step-body"><h3>Deliver full identity system</h3><p>Lockups, patterns, textures, and usage rules.</p></div></div>
-      <div class="step"><div class="step-num">04</div><div class="step-body"><h3>Deliver slide templates, video, and motion graphics</h3><p>Final files for the main stage and screens in Napa.</p></div></div>
+      <div class="step done"><div class="step-num">01</div><div class="step-body"><h3>Concept selection and initial feedback</h3><p>Done. Bold Change selected, with one set of combined notes.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-body"><h3>Lock the refined direction</h3><p>Agree on the arrow and system updates from today's review.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-body"><h3>Deliver starter files</h3><p>Logo, color, and type for the selected direction.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-body"><h3>Deliver full identity system</h3><p>Lockups, patterns, textures, and usage rules.</p></div></div>
+      <div class="step"><div class="step-num">05</div><div class="step-body"><h3>Deliver slide templates, video, and motion graphics</h3><p>Final files for the main stage and screens in Napa.</p></div></div>
     </div>
   </div>
 </div>
@@ -533,6 +642,203 @@
   </div>
 </div>
 
+<!-- ARCHIVE: PREVIOUS PRESENTATIONS -->
+<div id="archive">
+<div class="archive-section">
+  <button class="archive-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
+    <span>Presentation 01: Concept Review &middot; December 21, 2026</span>
+    <span class="archive-chevron">&darr;</span>
+  </button>
+  <div class="archive-panel">
+  <div class="arc-s arc-intro">
+    <div class="arc-w"><div class="arc-lbl">Presentation 01</div><p class="arc-body">Concept Review &middot; December 21, 2026. Two directions: Full Spectrum and Bold Change.</p></div>
+  </div>
+  <!-- SETTING THE STAGE -->
+  <div class="arc-s" id="p1-stage">
+    <div class="arc-w">
+      <div class="sec-bar"></div>
+      <div class="arc-lbl">Today</div>
+      <h2 class="arc-h1">Setting the stage</h2>
+      <div class="stage">
+        <div>
+          <div class="card-head">Today's discussion</div>
+          <ul class="arw">
+            <li>Two early directions for the Lead the Impact theme.</li>
+            <li>Gut reactions. What's landing and what isn't?</li>
+            <li>A conversation about look, color, and tone.</li>
+          </ul>
+        </div>
+        <div class="stage-div"></div>
+        <div>
+          <div class="card-head dim">Down the road</div>
+          <ul class="arw">
+            <li>One direction, refined into a full identity system.</li>
+            <li>A toolkit your team can use for signage, print, and comms all year.</li>
+            <li>Slide templates, an intro video, and motion for Napa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT WE HEARD -->
+  <div class="arc-s" id="p1-recap" style="background: var(--bg-2);">
+    <div class="arc-w">
+      <div class="sec-bar"></div>
+      <div class="arc-lbl">Recap</div>
+      <h2 class="arc-h1">What we heard</h2>
+      <ul class="arw recap">
+        <li>Keep the focus on tangible actions leaders can take that will be felt across the organization, anchored in the 2030 Strategy: AI, customer-centric and people first.</li>
+        <li>A people-first approach, spotlighting the URUS team, customers, and producers.</li>
+        <li>The conference brand should be buttoned up and professional, with a bit of sophistication. We're staying away from cartoony or overly casual approaches.</li>
+        <li>No greenwashing. Green and gradients belong in the palette without being dominant.</li>
+        <li>A system that's easy to use and expand upon, for the conference and throughout 2027 communications. Fonts should work in Microsoft tools.</li>
+        <li>Consider nods to the URUS Family brands without adding distraction or too much complexity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONCEPT ONE: FULL SPECTRUM -->
+  <div class="arc-s" id="p1-concept-1">
+    <div class="arc-w">
+      <div class="sec-bar"></div>
+      <div class="concept-num">Concept One</div>
+      <h2 class="arc-h1">Full Spectrum</h2>
+      <p class="concept-tag">An evolution of where URUS has been, sharpened and set in motion.</p>
+
+      <div class="concept-hero"><img src="img/c1-hero.jpg" class="zoomable" alt="Full Spectrum hero: the dot logomark and Lead the Impact wordmark in white on a moving gradient with a dot texture" /></div>
+
+      <div class="idea-lead">
+        <div class="idea-lead-lbl">The idea</div>
+        <p>URUS takes pride in its family of brands, people and customers. This concept brings them together in one living field of color, with people at the center of every frame. A mark made of circles gathers into place, growing up and to the right.</p>
+      </div>
+      <div class="idea-grid three">
+        <div class="idea"><h3>The mark</h3><p>Built from the &ldquo;blobs&rdquo; of past years, the circles are simplified and arranged in a pattern that feels abstract but intentional. They grow in scale from lower left to upper right, implying that people are coming together, organizing and becoming more impactful. It works standalone, paired with the wordmark, or as a quiet watermark.</p></div>
+        <div class="idea"><h3>Color in motion</h3><p>The gradient floods the full background. Green leads, then slowly drifts through blues, cyans and reds, so the whole family of brand colors are represented over time.</p></div>
+        <div class="idea"><h3>Texture and depth</h3><p>The circles from the mark are echoed in the background texture. Soft dots sit behind the content and shift slowly, adding dimension without competing with the messages or imagery. Large, translucent circles can also sit in the corner as a watermark.</p></div>
+        <div class="idea"><h3>Motion</h3><p>The mark is the starting point. Its circles can break apart, drift and settle into new patterns, then become the textured background. Even when nothing is on screen, the gradient and background dot patterns keep moving, slowly and subtly.</p></div>
+        <div class="idea"><h3>Type</h3><p>LEAD the IMPACT is set in a brand typeface. LEAD is the loudest word. IMPACT is stacked and italic, so the layout implies forward motion. Stacked it works on banners and in print. Stretched horizontally, it spans an ultra-wide screen.</p></div>
+        <div class="idea"><h3>People first</h3><p>Customers and the people across the family of brands appear in every application. Photos can be black and white to unify them, and they break out of rounded containers, informed by the overall URUS style guide. Brand logos and people photography can rotate through on screen, in squares or in circles that echo the mark.</p></div>
+      </div>
+
+      <div class="img-lbl sub-h">Logo family</div>
+      <p class="arc-body concept-copy full-copy">The mark and wordmark work together or on their own, in black on white and in white on gradient.</p>
+      <div class="concept-hero"><img src="img/c1-logo-family.jpg" class="zoomable" alt="Full Spectrum logo family: dot logomark and stacked and horizontal wordmarks, in black on white and white on gradient" /></div>
+
+      <div class="img-lbl sub-h">System inspiration</div>
+      <p class="arc-body concept-copy">A look at how color, texture and people can come together in a way that feels fluid and almost organic.</p>
+      <div class="frame inspo"><img src="img/c1-inspiration.jpg" class="zoomable" alt="Inspiration board: soft gradients, dot textures, and people photography in grids" /></div>
+
+      <div class="img-lbl sub-h">In context</div>
+      <figure class="ctx-fig stage-ctx-wrap">
+        <div class="stage-ctx"><img src="img/c1-reveal-stage.jpg" class="zoomable" alt="Ultra-wide screen with a moving gradient field, a grid of URUS family brand logos and faces, and Lead the Impact across the width" /></div>
+        <figcaption><span class="cap-lbl cap-inline">Ultra-wide screen:</span> A moving gradient field, a rotating mix of brand logos and faces, and the wordmark running across the width. The mark can break apart into the background dots.</figcaption>
+      </figure>
+      <figure class="ctx-fig ctx-solo">
+        <div class="frame"><img src="img/c1-banners.jpg" class="zoomable" alt="Two pull-up banners: a black-and-white portrait on the gradient, and a clean white version with a portrait breaking out of a rounded frame" /></div>
+        <figcaption><span class="cap-lbl">Banners</span>Portraits bursting out of their frames, in a full-gradient version and a clean white version to show flexibility of the system. The mark sits in the corner as a sign-off.</figcaption>
+      </figure>
+      <div class="motion-grid">
+        <figure class="ctx-fig">
+          <video src="video/c1-motion.mp4" poster="img/c1-motion-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Abstract gradient motion background in green, teal and purple"></video>
+          <figcaption><span class="cap-lbl">Motion example 1</span></figcaption>
+        </figure>
+        <figure class="ctx-fig">
+          <video src="video/c1-dots.mp4" poster="img/c1-dots-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dot animations: small groups of white dots pulsing and rearranging on black"></video>
+          <figcaption><span class="cap-lbl">Motion example 2</span></figcaption>
+        </figure>
+        <figure class="ctx-fig">
+          <video src="video/c1-particles.mp4" poster="img/c1-particles-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Flowing waves made of glowing dots, shifting through blue, purple, red and teal"></video>
+          <figcaption><span class="cap-lbl">Motion example 3</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPT TWO: BOLD CHANGE -->
+  <div class="arc-s" id="p1-concept-2" style="background: var(--bg-3);">
+    <div class="arc-w">
+      <div class="sec-bar"></div>
+      <div class="concept-num">Concept Two</div>
+      <h2 class="arc-h1">Bold Change</h2>
+      <p class="concept-tag">A bold, geometric system with real people at the center.</p>
+
+      <div class="concept-hero"><img src="img/c2-reveal-barn.jpg" class="zoomable" alt="Bold Change reveal: Lead the Impact over a photo of a producer walking down a dairy barn aisle" /></div>
+
+      <div class="idea-lead">
+        <div class="idea-lead-lbl">The idea</div>
+        <p>Impact has a direction. The arrow says it plainly: up and to the right.</p>
+      </div>
+      <div class="idea-grid three">
+        <div class="idea"><h3>The arrow</h3><p>The logomark carries the weight of the letters and fits a perfect square, so the whole system is modular. It works as a container for photos or text, or as negative space knocked out of an image. It can sit flush to the edge of a piece or float with a margin that implies a border.</p></div>
+        <div class="idea"><h3>Grid and geometry</h3><p>Squares, long rectangles, sharp corners. The grid can be broken up many ways, and the tension comes from edges, margins and negative space.</p></div>
+        <div class="idea"><h3>People first</h3><p>Full-color photography, rooted in reality: real photos URUS has taken of scientists, farmers and teams. Photos sit in the same square and rectangle grid as the arrow.</p></div>
+        <div class="idea"><h3>Color</h3><p>Black and white do the heavy lifting, and the full-color photography brings the life. URUS green is the highlight, used sparingly as an accent. Colors from the other brands in the family can step in as accents too, so the wider family shows up without a heavy palette.</p></div>
+        <div class="idea"><h3>Type</h3><p>LEAD THE IMPACT in URUS&rsquo;s typeface, big and bold. &ldquo;THE&rdquo; turns on its side and stays inside the grid. It&rsquo;s simple, confident typography that makes a big impact.</p></div>
+        <div class="idea"><h3>Motion</h3><p>On screen, the photos and people are the story. Grids of people cycle through, with the arrow as a frame or a cutout. Visual interest comes from the photos changing out, the grid shifting, and the push and pull of margins led by the arrow.</p></div>
+      </div>
+
+      <div class="img-lbl sub-h">Logo family</div>
+      <p class="arc-body concept-copy full-copy">The mark and wordmark work together or on their own, in black on white, in white on black, and over photography.</p>
+      <div class="concept-hero"><img src="img/c2-logo-family.jpg" class="zoomable" alt="Bold Change logo family: logo lockups, arrow logomark with photo fill, and wordmarks, in black on white and white on black" /></div>
+
+      <div class="img-lbl sub-h">System inspiration</div>
+      <p class="arc-body concept-copy">A look at how a simple, bold system can come to life across different moments and touchpoints.</p>
+      <div class="frame inspo"><img src="img/c2-inspiration.jpg" class="zoomable" alt="Inspiration board: bold arrow and chevron shapes used as photo frames and graphic patterns" /></div>
+
+      <div class="img-lbl sub-h">In context</div>
+      <figure class="ctx-fig stage-ctx-wrap">
+        <div class="stage-ctx"><img src="img/c2-reveal-stage.jpg" class="zoomable" alt="Lead the Impact on the main stage screen, with producers, a lab researcher, and the URUS logo in a photo grid" /></div>
+        <figcaption><span class="cap-lbl cap-inline">Ultra-wide screen:</span> Rotating photo grids and the wordmark across the width, with URUS anchored in its square.</figcaption>
+      </figure>
+      <figure class="ctx-fig ctx-solo">
+        <div class="frame"><img src="img/c2-banners.jpg" class="zoomable" alt="Two pull-up banners: one with an arrow-shaped photo cutout, one with a full-bleed photo of producers walking" /></div>
+        <figcaption><span class="cap-lbl">Banners</span>One full-bleed photo with the arrow as a border or cutout, and one clean white with the arrow knocking out the photo.</figcaption>
+      </figure>
+      <figure class="ctx-fig ctx-video">
+        <video src="video/c2-motion.mp4" poster="img/c2-motion-poster.jpg" controls muted playsinline preload="metadata" aria-label="Motion example: photos in a shifting split-screen grid with bold type"></video>
+        <figcaption><span class="cap-lbl">Motion example</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- CONCEPT REVIEW -->
+  <div class="arc-s" id="p1-thoughts" style="background: var(--bg-2);">
+    <div class="arc-w">
+      <div class="sec-bar"></div>
+      <div class="arc-lbl">Discussion</div>
+      <h2 class="arc-h1">Concept review</h2>
+      <div class="feedback">
+        <div>
+          <div class="img-lbl sub-name">Concept 1: Full Spectrum</div>
+          <div class="review-img"><img src="img/c1-hero.jpg" class="zoomable" alt="Concept One: Full Spectrum hero" /></div>
+        </div>
+        <div>
+          <div class="img-lbl sub-name">Concept 2: Bold Change</div>
+          <div class="review-img"><img src="img/c2-reveal-barn.jpg" class="zoomable" alt="Concept Two: Bold Change reveal" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="arc-s" id="p1-next">
+    <div class="arc-w">
+      <div class="sec-bar"></div>
+      <div class="arc-lbl">Next steps for conference branding</div>
+      <h2 class="arc-h1">What's next</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-body"><h3>Concept selection and initial feedback</h3><p>Choose a direction and share one set of combined notes.</p></div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-body"><h3>Deliver starter files</h3><p>Logo, color, and type for the selected direction.</p></div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-body"><h3>Deliver full identity system</h3><p>Lockups, patterns, textures, and usage rules.</p></div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-body"><h3>Deliver slide templates, video, and motion graphics</h3><p>Final files for the main stage and screens in Napa.</p></div></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-left">
@@ -542,32 +848,32 @@
   </div>
 </footer>
 
-<!-- ARCHIVE: PREVIOUS PRESENTATIONS
-     When Presentation 02 goes up, move the Presentation 01 sections into a drawer here:
 
-<div id="archive">
-<div class="archive-section">
-  <button class="archive-btn" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
-    <span>Presentation 01: Concept Review</span>
-    <span class="archive-chevron">↓</span>
-  </button>
-  <div class="archive-panel">
-    ...sections...
-  </div>
-</div>
-</div>
--->
-
-<div class="lightbox-overlay" id="lightbox" onclick="this.classList.remove('open')">
+<div class="lightbox-overlay" id="lightbox">
   <img id="lightbox-img" src="" alt="" />
+  <video id="lightbox-vid" muted loop playsinline></video>
 </div>
 <script>
-  document.querySelectorAll('img.zoomable').forEach(function (img) {
-    img.addEventListener('click', function () {
-      document.getElementById('lightbox-img').src = img.src;
-      document.getElementById('lightbox').classList.add('open');
+  (function () {
+    var lb = document.getElementById('lightbox'), li = document.getElementById('lightbox-img'), lv = document.getElementById('lightbox-vid');
+    function close() { lb.classList.remove('open'); lv.pause(); lv.removeAttribute('src'); lv.load(); }
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.querySelectorAll('img.zoomable').forEach(function (img) {
+      img.addEventListener('click', function () {
+        lv.style.display = 'none'; li.style.display = ''; li.src = img.src; li.alt = img.alt; lb.classList.add('open');
+      });
     });
-  });
+    document.querySelectorAll('video:not([controls]):not(#lightbox-vid)').forEach(function (v) {
+      v.classList.add('zoomable');
+      v.addEventListener('click', function (e) {
+        e.preventDefault();
+        li.style.display = 'none'; lv.style.display = ''; lv.src = v.currentSrc || v.src; lv.currentTime = v.currentTime || 0;
+        lb.classList.add('open'); var p = lv.play(); if (p && p.catch) p.catch(function () {});
+      });
+      var p = v.play && v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  })();
   /* no orphans: keep the last two words together */
   document.querySelectorAll('p, li, .dl-desc, .date-d').forEach(function (el) {
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
